@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Laptop Care Guide</title>
+  <meta name="description" content="Practical, plain-spoken tips for university students to prevent laptop crashes, overheating, hardware wear, and lost coursework." />
+
+  <!-- Editorial Fonts: Source Serif 4 for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            paper: '#FAFAF8',
+            surface: '#F3F2EE',
+            ink: '#1C1917',
+            muted: '#57534E',
+            rule: '#E5E5E0',
+            maroon: '#8B1E24',
+            'maroon-dark': '#6E161B',
+            alert: '#B91C1C',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased leading-relaxed">
+
+  <!-- 1. Minimal Top Navigation -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-rule">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="font-serif font-bold text-ink text-base sm:text-lg tracking-tight">
+        Campus Laptop Care Guide
+      </a>
+      <nav aria-label="Primary navigation" class="flex items-center gap-5 sm:gap-7 text-sm font-medium text-muted">
+        <a href="#fixes" class="hover:text-maroon transition-colors">Fixes</a>
+        <a href="#diagnostics" class="hover:text-maroon transition-colors">Diagnostics</a>
+        <a href="#checklist" class="hover:text-maroon transition-colors">Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 pb-20">
+
+    <!-- 2. Clean Editorial Intro & Survey Strip -->
+    <section class="pt-12 sm:pt-16 pb-10 border-b border-rule">
+      <h1 class="font-serif font-bold text-3xl sm:text-5xl text-ink tracking-tight leading-tight max-w-2xl">
+        Keep your laptop alive through finals week.
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-muted max-w-2xl">
+        A short, practical reference for preventing mid-semester crashes, overheating, battery wear, and lost coursework.
+      </p>
+
+      <!-- Bordered 3-Column Horizontal Survey Strip -->
+      <div class="mt-8 bg-white border border-rule rounded-lg grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+        <div class="p-5">
+          <p class="font-serif font-bold text-3xl text-maroon">57%</p>
+          <p class="mt-1.5 text-sm text-muted leading-snug">
+            of surveyed students have experienced a major laptop crash or hardware breakdown.
+          </p>
+        </div>
+        <div class="p-5">
+          <p class="font-serif font-bold text-3xl text-maroon">29%</p>
+          <p class="mt-1.5 text-sm text-muted leading-snug">
+            rarely perform a full restart or shutdown.
+          </p>
+        </div>
+        <div class="p-5">
+          <p class="font-serif font-bold text-3xl text-maroon">54%</p>
+          <p class="mt-1.5 text-sm text-muted leading-snug">
+            have never used built-in diagnostic tools because they don't know how to read them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Symptom & Quick-Fix Guide -->
+    <section id="fixes" class="py-12 border-b border-rule scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+        <div>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Symptoms &amp; Quick Fixes
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Select a problem area to filter the guide.
+          </p>
+        </div>
+        <span id="guide-count" class="text-xs font-medium text-muted">
+          Showing 6 topics
+        </span>
+      </div>
+
+      <!-- Clean Underlined / Tab Filter Bar -->
+      <div id="filter-tabs" class="flex flex-wrap gap-2 pb-4 mb-6 border-b border-rule" role="tablist" aria-label="Filter fixes by symptom">
+        <button type="button" data-filter="all" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-maroon text-white transition-colors">
+          All
+        </button>
+        <button type="button" data-filter="overheating" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-surface text-ink hover:bg-rule transition-colors">
+          Overheating &amp; Dust
+        </button>
+        <button type="button" data-filter="slow" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-surface text-ink hover:bg-rule transition-colors">
+          Slow &amp; Laggy
+        </button>
+        <button type="button" data-filter="battery" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-surface text-ink hover:bg-rule transition-colors">
+          Battery
+        </button>
+        <button type="button" data-filter="physical" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-surface text-ink hover:bg-rule transition-colors">
+          Physical Care
+        </button>
+        <button type="button" data-filter="backups" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-surface text-ink hover:bg-rule transition-colors">
+          Backups
+        </button>
+        <button type="button" data-filter="spill" class="filter-tab px-3.5 py-2 rounded-md text-sm font-medium bg-surface text-alert hover:bg-rule transition-colors">
+          Liquid Spill
+        </button>
+      </div>
+
+      <!-- 2-Column Editorial Card Grid -->
+      <div id="fix-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Overheating & Dust -->
+        <article data-category="overheating" class="fix-card bg-white border border-rule rounded-lg p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Overheating &amp; Dust</p>
+          <h3 class="mt-1 font-serif font-bold text-xl text-ink">Keep airflow clear</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Keep it off beds and duvets.</strong> Soft surfaces block bottom intake vents and pull fabric lint directly into the fans. Use a desk or a flat hardcover book.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Clean vents every 6 to 12 months.</strong> Dust builds up quickly, especially during dry Harmattan months. Use short bursts of compressed air across the vents.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Recognize thermal throttling.</strong> When a laptop gets loud, hot, and suddenly sluggish, the processor is slowing itself down to avoid permanent heat damage.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Slow & Laggy -->
+        <article data-category="slow" class="fix-card bg-white border border-rule rounded-lg p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Slow &amp; Laggy</p>
+          <h3 class="mt-1 font-serif font-bold text-xl text-ink">Clear memory and disk pressure</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Do a full Restart once a week.</strong> Closing the lid only puts the machine to sleep. Restarting clears stuck background processes and finishes system updates.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Keep 15 to 20% of SSD storage free.</strong> Operating systems rely on free disk space for temporary swap memory; running nearly full causes freezes.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Tame browser tabs.</strong> Close duplicate tabs and turn on Chrome Memory Saver (<span class="font-mono text-xs text-ink">Settings &rarr; Performance</span>) so idle tabs stop consuming RAM.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Battery Health -->
+        <article data-category="battery" class="fix-card bg-white border border-rule rounded-lg p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Battery</p>
+          <h3 class="mt-1 font-serif font-bold text-xl text-ink">Slow down battery wear</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Cap max charge at 80% if plugged in all day.</strong> Enable Conservation Mode or Battery Health Charging in Lenovo Vantage, MyASUS, Dell Power Manager, or macOS Optimized Charging.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Avoid draining to 0% regularly.</strong> Frequent deep discharges wear out lithium-ion cells faster. Plug in around 20 to 30%.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Keep it out of hot cars.</strong> High ambient heat permanently degrades battery capacity even when the laptop is switched off.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Physical Care -->
+        <article data-category="physical" class="fix-card bg-white border border-rule rounded-lg p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Physical Care</p>
+          <h3 class="mt-1 font-serif font-bold text-xl text-ink">Prevent hinge and screen damage</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Open from the center with two hands.</strong> Lifting the lid by one corner twists the display frame, weakens hinges, and stresses internal LCD cables.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Carry it in a padded sleeve.</strong> Heavy textbooks pressing against the lid inside a backpack can leave permanent pressure marks or crack the panel.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Check the keyboard before closing.</strong> A pen, flash drive, or earbud left on the palm rest will crack the glass immediately.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Data & Backups -->
+        <article data-category="backups" class="fix-card bg-white border border-rule rounded-lg p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Backups</p>
+          <h3 class="mt-1 font-serif font-bold text-xl text-ink">Protect coursework before a crash</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-muted">
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Follow the 3-2-1 rule.</strong> Keep 3 copies of important work, on 2 different storage types, with at least 1 copy synced to the cloud (Google Drive or OneDrive).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Auto-sync your semester folder.</strong> Turn on background folder sync so every essay or project saves off your hard drive automatically.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-maroon font-semibold" aria-hidden="true">&ndash;</span>
+              <span><strong class="text-ink font-medium">Never rely on Downloads or Desktop alone.</strong> Local-only folders are the first things lost when a drive fails or an OS needs a clean reinstall.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Liquid Spill (Emergency Card with solid red left border) -->
+        <article data-category="spill" class="fix-card bg-white border border-rule border-l-4 border-l-alert rounded-lg p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-alert">Emergency &middot; Liquid Spill</p>
+          <h3 class="mt-1 font-serif font-bold text-xl text-ink">Act in the first 5 seconds</h3>
+          <ol class="mt-4 space-y-2.5 text-sm text-muted list-decimal list-inside">
+            <li><strong class="text-ink font-medium">Force-shut off immediately.</strong> Hold down the power button until the screen goes black. Do not wait to save open files.</li>
+            <li><strong class="text-ink font-medium">Unplug everything.</strong> Pull the charger, USB drives, HDMI cables, and headphones right away.</li>
+            <li><strong class="text-ink font-medium">Flip upside down in a tent shape</strong> over a dry towel so liquid drains away from the motherboard.</li>
+            <li><strong class="text-ink font-medium">Skip the uncooked rice.</strong> Rice dust and starch work their way into fans and ports. Let it air-dry for at least 48 hours or take it to a technician.</li>
+          </ol>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Diagnostics Cheatsheet (Windows / macOS Toggle) -->
+    <section id="diagnostics" class="py-12 border-b border-rule scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+            Diagnostics Cheatsheet
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Built-in shortcuts to find out why your laptop is slow, loud, or draining battery.
+          </p>
+        </div>
+
+        <!-- Simple Two-Button OS Switcher -->
+        <div class="inline-flex rounded-md border border-rule bg-surface p-1 self-start sm:self-auto" role="tablist" aria-label="Operating system">
+          <button id="os-btn-win" type="button" role="tab" aria-selected="true" class="px-4 py-1.5 rounded text-sm font-medium bg-maroon text-white transition-colors">
+            Windows
+          </button>
+          <button id="os-btn-mac" type="button" role="tab" aria-selected="false" class="px-4 py-1.5 rounded text-sm font-medium text-ink hover:text-maroon transition-colors">
+            macOS
+          </button>
+        </div>
+      </div>
+
+      <!-- Windows Panel -->
+      <div id="os-panel-win" class="bg-white border border-rule rounded-lg divide-y divide-rule">
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Task Manager</h3>
+            <p class="text-sm text-muted mt-0.5">Click the <strong class="text-ink font-medium">Memory</strong> column header to sort the heaviest apps to the top.</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Ctrl</kbd>
+            <span class="text-xs text-muted">+</span>
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Shift</kbd>
+            <span class="text-xs text-muted">+</span>
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Esc</kbd>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Chrome Task Manager</h3>
+            <p class="text-sm text-muted mt-0.5">Press inside Chrome to inspect RAM per tab and end heavy tabs without closing the browser.</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Shift</kbd>
+            <span class="text-xs text-muted">+</span>
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Esc</kbd>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Startup Apps</h3>
+            <p class="text-sm text-muted mt-0.5">Turn off apps you don't need launching automatically every time you boot up.</p>
+          </div>
+          <code class="text-xs font-mono text-ink bg-surface border border-rule px-2.5 py-1 rounded self-start sm:self-auto shrink-0">
+            Settings &rarr; Apps &rarr; Startup
+          </code>
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Storage Check</h3>
+            <p class="text-sm text-muted mt-0.5">Verify you have at least 15 to 20% free space and clear temporary files safely.</p>
+          </div>
+          <code class="text-xs font-mono text-ink bg-surface border border-rule px-2.5 py-1 rounded self-start sm:self-auto shrink-0">
+            Settings &rarr; System &rarr; Storage
+          </code>
+        </div>
+      </div>
+
+      <!-- macOS Panel -->
+      <div id="os-panel-mac" class="hidden bg-white border border-rule rounded-lg divide-y divide-rule">
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Activity Monitor</h3>
+            <p class="text-sm text-muted mt-0.5">Open Spotlight, type <strong class="text-ink font-medium">Activity Monitor</strong>, and check the CPU, Memory, and Energy tabs.</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Cmd</kbd>
+            <span class="text-xs text-muted">+</span>
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Space</kbd>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Chrome Task Manager</h3>
+            <p class="text-sm text-muted mt-0.5">Press inside Chrome (or use <span class="font-mono text-xs text-ink">Window &rarr; Task Manager</span>) to spot and end heavy tabs.</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Shift</kbd>
+            <span class="text-xs text-muted">+</span>
+            <kbd class="px-2 py-1 text-xs font-mono font-semibold text-ink bg-surface border border-rule rounded shadow-[0_1px_0_#D6D3D1]">Esc</kbd>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Login Items</h3>
+            <p class="text-sm text-muted mt-0.5">Remove background apps that slow down startup and consume RAM silently.</p>
+          </div>
+          <code class="text-xs font-mono text-ink bg-surface border border-rule px-2.5 py-1 rounded self-start sm:self-auto shrink-0">
+            System Settings &rarr; General &rarr; Login Items
+          </code>
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-medium text-ink text-sm sm:text-base">Storage Check</h3>
+            <p class="text-sm text-muted mt-0.5">Confirm you have at least 15 to 20% free disk space for macOS swap memory and updates.</p>
+          </div>
+          <code class="text-xs font-mono text-ink bg-surface border border-rule px-2.5 py-1 rounded self-start sm:self-auto shrink-0">
+            System Settings &rarr; General &rarr; Storage
+          </code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 2-Minute Laptop Health Checklist -->
+    <section id="checklist" class="py-12 scroll-mt-16">
+      <div class="bg-white border border-rule rounded-lg p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+              2-Minute Laptop Health Checklist
+            </h2>
+            <p class="mt-1 text-sm text-muted">
+              Your progress saves automatically in this browser.
+            </p>
+          </div>
+          <div class="flex items-center gap-4">
+            <span id="status-label" class="text-sm font-semibold text-maroon">
+              Needs Attention
+            </span>
+            <button id="reset-btn" type="button" class="text-xs font-medium text-muted hover:text-ink underline underline-offset-4">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Thin Maroon Progress Bar -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-xs text-muted mb-1.5">
+            <span id="progress-text">0 of 6 completed</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+            <div id="progress-fill" class="h-full bg-maroon transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 6 Actionable Checkboxes -->
+        <div class="divide-y divide-rule border-t border-b border-rule">
+          <label class="flex items-center gap-3.5 py-3.5 cursor-pointer hover:bg-paper transition-colors px-2 -mx-2 rounded">
+            <input type="checkbox" data-id="restarted" class="check-item w-4 h-4 accent-maroon cursor-pointer shrink-0" />
+            <span class="text-sm text-ink">Restarted my laptop in the last 7 days</span>
+          </label>
+
+          <label class="flex items-center gap-3.5 py-3.5 cursor-pointer hover:bg-paper transition-colors px-2 -mx-2 rounded">
+            <input type="checkbox" data-id="storage" class="check-item w-4 h-4 accent-maroon cursor-pointer shrink-0" />
+            <span class="text-sm text-ink">At least 15% free storage space</span>
+          </label>
+
+          <label class="flex items-center gap-3.5 py-3.5 cursor-pointer hover:bg-paper transition-colors px-2 -mx-2 rounded">
+            <input type="checkbox" data-id="cloud" class="check-item w-4 h-4 accent-maroon cursor-pointer shrink-0" />
+            <span class="text-sm text-ink">Schoolwork folder synced to Google Drive or OneDrive</span>
+          </label>
+
+          <label class="flex items-center gap-3.5 py-3.5 cursor-pointer hover:bg-paper transition-colors px-2 -mx-2 rounded">
+            <input type="checkbox" data-id="memory-saver" class="check-item w-4 h-4 accent-maroon cursor-pointer shrink-0" />
+            <span class="text-sm text-ink">Browser Memory Saver turned on</span>
+          </label>
+
+          <label class="flex items-center gap-3.5 py-3.5 cursor-pointer hover:bg-paper transition-colors px-2 -mx-2 rounded">
+            <input type="checkbox" data-id="battery" class="check-item w-4 h-4 accent-maroon cursor-pointer shrink-0" />
+            <span class="text-sm text-ink">Charging limit / battery health mode checked</span>
+          </label>
+
+          <label class="flex items-center gap-3.5 py-3.5 cursor-pointer hover:bg-paper transition-colors px-2 -mx-2 rounded">
+            <input type="checkbox" data-id="surface" class="check-item w-4 h-4 accent-maroon cursor-pointer shrink-0" />
+            <span class="text-sm text-ink">Using laptop on a flat, hard surface today</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6. Minimal Footer -->
+  <footer class="border-t border-rule bg-paper">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-6 text-xs text-muted">
+      Student Laptop Health Initiative &middot; Built for quick reference on campus.
+    </div>
+  </footer>
+
+  <!-- Minimal Vanilla JS for Filtering, OS Toggle, and Checklist Persistence -->
+  <script>
+    (function () {
+      // 1. Symptom Filter Tabs
+      const tabs = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('.fix-card');
+      const countEl = document.getElementById('guide-count');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const selected = tab.getAttribute('data-filter');
+
+          tabs.forEach(function (t) {
+            const isSpill = t.getAttribute('data-filter') === 'spill';
+            t.classList.remove('bg-maroon', 'text-white', 'bg-surface', 'text-ink', 'text-alert', 'hover:bg-rule');
+            if (t === tab) {
+              t.classList.add('bg-maroon', 'text-white');
+            } else {
+              t.classList.add('bg-surface', 'hover:bg-rule', isSpill ? 'text-alert' : 'text-ink');
+            }
+          });
+
+          let visible = 0;
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (selected === 'all' || cat === selected) {
+              card.classList.remove('hidden');
+              visible++;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          countEl.textContent = visible === 1 ? 'Showing 1 topic' : 'Showing ' + visible + ' topics';
+        });
+      });
+
+      // 2. Windows / macOS Diagnostics Toggle
+      const btnWin = document.getElementById('os-btn-win');
+      const btnMac = document.getElementById('os-btn-mac');
+      const panelWin = document.getElementById('os-panel-win');
+      const panelMac = document.getElementById('os-panel-mac');
+
+      function switchOS(os) {
+        if (os === 'win') {
+          panelWin.classList.remove('hidden');
+          panelMac.classList.add('hidden');
+          btnWin.setAttribute('aria-selected', 'true');
+          btnMac.setAttribute('aria-selected', 'false');
+          btnWin.classList.add('bg-maroon', 'text-white');
+          btnWin.classList.remove('text-ink', 'hover:text-maroon');
+          btnMac.classList.remove('bg-maroon', 'text-white');
+          btnMac.classList.add('text-ink', 'hover:text-maroon');
+        } else {
+          panelMac.classList.remove('hidden');
+          panelWin.classList.add('hidden');
+          btnMac.setAttribute('aria-selected', 'true');
+          btnWin.setAttribute('aria-selected', 'false');
+          btnMac.classList.add('bg-maroon', 'text-white');
+          btnMac.classList.remove('text-ink', 'hover:text-maroon');
+          btnWin.classList.remove('bg-maroon', 'text-white');
+          btnWin.classList.add('text-ink', 'hover:text-maroon');
+        }
+      }
+
+      btnWin.addEventListener('click', function () { switchOS('win'); });
+      btnMac.addEventListener('click', function () { switchOS('mac'); });
+
+      // 3. 2-Minute Health Checklist with localStorage
+      const STORAGE_KEY = 'campus-laptop-care-checklist-v1';
+      const checkboxes = document.querySelectorAll('.check-item');
+      const progressFill = document.getElementById('progress-fill');
+      const progressText = document.getElementById('progress-text');
+      const progressPct = document.getElementById('progress-pct');
+      const statusLabel = document.getElementById('status-label');
+      const resetBtn = document.getElementById('reset-btn');
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          checkboxes.forEach(function (cb) {
+            if (saved[cb.getAttribute('data-id')]) {
+              cb.checked = true;
+            }
+          });
+        } catch (e) {}
+      }
+
+      function saveState() {
+        const data = {};
+        checkboxes.forEach(function (cb) {
+          data[cb.getAttribute('data-id')] = cb.checked;
+        });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function renderProgress() {
+        const total = checkboxes.length;
+        let done = 0;
+        checkboxes.forEach(function (cb) {
+          if (cb.checked) done++;
+        });
+        const pct = Math.round((done / total) * 100);
+        progressFill.style.width = pct + '%';
+        progressText.textContent = done + ' of ' + total + ' completed';
+        progressPct.textContent = pct + '%';
+
+        if (done <= 2) {
+          statusLabel.textContent = 'Needs Attention';
+        } else if (done <= 4) {
+          statusLabel.textContent = 'Getting There';
+        } else {
+          statusLabel.textContent = 'Ready for Finals';
+        }
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          saveState();
+          renderProgress();
+        });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        checkboxes.forEach(function (cb) { cb.checked = false; });
+        saveState();
+        renderProgress();
+      });
+
+      loadState();
+      renderProgress();
+    })();
+  </script>
+</body>
+</html>
